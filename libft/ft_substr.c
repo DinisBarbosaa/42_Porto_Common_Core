@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_substr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/27 15:45:01 by dinis             #+#    #+#             */
-/*   Updated: 2026/12/04 14:48:50 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/05 16:07:26 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,41 +14,39 @@
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char	*substr;
-	size_t	string_len;
 	size_t	i;
+	char	*str;
+	size_t	ls;
 
-	if (!s)
-		return (NULL);
-	string_len = ft_strlen(s);
-	if (start >= string_len)
-		return (ft_strdup(""));
-	if (len > string_len - start)
-		len = string_len - start;
-	substr = (char *)malloc(sizeof(char) * (len + 1));
-	if (!substr)
-		return (NULL);
 	i = 0;
-	while (i < len)
+	ls = ft_strlen(s);
+	if (ls <= start)
+		return (ft_strdup(""));
+	if (len > ls - start)
+		len = ls - start;
+	str = malloc(sizeof(char) * (len + 1));
+	if (!str || !s)
+		return (NULL);
+	while (s[start + i] && i < len)
 	{
-		substr[i] = s[start + i];
+		str[i] = s[start + i];
 		i++;
 	}
-	substr[i] = '\0';
-	return (substr);
+	str[i] = '\0';
+	return (str);
 }
 
-	//#include <stdio.h>
-	////char	*ft_substr(char const *s, unsigned int start, size_t len)
-	//int main ()
-	//{
-	//	char s2[] = "HELLOO";
-	//	char *ola;
-	//	ola = ft_substr(s2, 1, 5 );
-	//	if (ola)
-	//	{
-	//		printf("Result: %s\n", ola);
-	//        free(ola);
-	//	}
-	//	return (0);
-	//}
+//#include <stdio.h>
+////char	*ft_substr(char const *s, unsigned int start, size_t len)
+//int main ()
+//{
+//	char s2[] = "HELLOO";
+//	char *ola;
+//	ola = ft_substr(s2, 1, 5 );
+//	if (ola)
+//	{
+//		printf("Result: %s\n", ola);
+//        free(ola);
+//	}
+//	return (0);
+//}

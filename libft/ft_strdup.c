@@ -3,43 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/27 15:29:19 by dinis             #+#    #+#             */
-/*   Updated: 2026/08/27 15:44:34 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/05 16:14:28 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlen(const char *str)
+char	*ft_strdup(const char *s)
 {
-	size_t	len;
-
-	len = 0;
-	while (str[len] != '\0')
-		len++;
-	return (len);
-}
-
-char	*ft_strdup(const char *source)
-{
+	char	*dest;
 	int		i;
-	size_t	len;
-	char	*total;
+	int		l;
 
+	l = ft_strlen(s);
 	i = 0;
-	len = ft_strlen(source);
-	total = (char *)malloc(sizeof(char) * (len + 1));
-	if (!total)
+	dest = malloc (sizeof (char) * (l + 1));
+	if (dest == NULL)
 		return (NULL);
-	while (source[i] != '\0')
+	while (i < l)
 	{
-		total[i] = source [i];
+		dest[i] = s[i];
 		i++;
 	}
-	total[i] = '\0';
-	return (total);
+	dest[i] = '\0';
+	return (dest);
 }
 
 //#include <stdio.h>
