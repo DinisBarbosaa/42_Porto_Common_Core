@@ -6,7 +6,7 @@
 /*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 22:22:39 by dinis             #+#    #+#             */
-/*   Updated: 2026/08/26 22:23:38 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/04 13:35:22 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,14 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	int	i;
+	int	len;
 
-	i = 0;
-	while (s[i] != '\0')
-		i++;
-	while (i >= 0)
+	len = ft_strlen(s);
+	while (len >= 0)
 	{
-		if (s[i] == (char)c)
-			return ((char *)&s[i]);
-		i--;
+		if (s[len] == (unsigned char)c)
+			return (((char *)s) + len);
+		len --;
 	}
-	return (NULL);
+	return (0);
 }

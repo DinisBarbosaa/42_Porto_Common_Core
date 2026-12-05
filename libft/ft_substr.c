@@ -6,7 +6,7 @@
 /*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/27 15:45:01 by dinis             #+#    #+#             */
-/*   Updated: 2026/08/28 17:27:12 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:48:50 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,17 +38,17 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (substr);
 }
 
-//#include <stdio.h>
-////char	*ft_substr(char const *s, unsigned int start, size_t len)
-//int main ()
-//{
-//	char s2[] = "HELLOO";
-//	char *ola;
-//	ola = ft_substr(s2, 1, 5 );
-//	if (ola)
-//	{
-//		printf("Result: %s\n", ola);
-//        free(ola);
-//	}
-//	return (0);
-//}
+	//#include <stdio.h>
+	////char	*ft_substr(char const *s, unsigned int start, size_t len)
+	//int main ()
+	//{
+	//	char s2[] = "HELLOO";
+	//	char *ola;
+	//	ola = ft_substr(s2, 1, 5 );
+	//	if (ola)
+	//	{
+	//		printf("Result: %s\n", ola);
+	//        free(ola);
+	//	}
+	//	return (0);
+	//}

@@ -6,25 +6,24 @@
 /*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/08 14:29:38 by dinis             #+#    #+#             */
-/*   Updated: 2026/09/09 23:51:12 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/04 13:26:07 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_lstadd_back(t_list **lst, t_list *new)
+t_list	*ft_lstlast(t_list *lst)
 {
-	t_list	*temp;
+	t_list	*i;
 
-	if (!lst || !new)
-		return ;
-	if (!*lst)
+	i = lst;
+	if (lst == NULL)
 	{
-		*lst = new;
-		return ;
+		return (NULL);
 	}
-	temp = *lst;
-	while (temp->next != NULL)
-		temp = temp->next;
-	temp->next = new;
+	while (i->next != NULL)
+	{
+		i = i->next;
+	}
+	return (i);
 }

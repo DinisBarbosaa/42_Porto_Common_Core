@@ -6,22 +6,22 @@
 /*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/01 19:40:31 by dinis             #+#    #+#             */
-/*   Updated: 2026/09/01 19:47:00 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:58:39 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_striteri(char *s, void (*f)(unsigned int, char*))
+void	ft_striteri(char *s, void (*f)(unsigned int, char *))
 {
 	unsigned int	i;
 
 	if (!s || !f)
-		return (NULLL);
+		return ;
 	i = 0;
-	while (s[i] != '\0')
+	while (s[i])
 	{
-		f(i, &s[i])
+		f(i, &s[i]);
 		i++;
 	}
 }
